@@ -3,8 +3,6 @@
 #figure(
   table(
     columns: ${1:cols},
-    align: left,
-    inset: 10pt,
     ..csv("${2:tabledata}.csv").flatten(),
   ),
   caption: [${3:Description}],

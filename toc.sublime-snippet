@@ -1,10 +1,9 @@
 <snippet>
   <content><![CDATA[
 // Contents of toc.typ
-#outline(
-  indent: 1em, 
-  depth: 4,
-) // toc
+#pagebreak(weak: true)
+
+#outline(indent: 1em, depth: 4) // toc
 
 #context {
   // Count the number of figures of kind "image"
@@ -26,6 +25,8 @@
     )
   }
 }
+
+#pagebreak(weak: true)
 ]]></content>
   <tabTrigger>toc</tabTrigger>
   <scope>text.typst</scope>

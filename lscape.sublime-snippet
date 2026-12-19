@@ -1,16 +1,12 @@
 <snippet>
   <content><![CDATA[
 // set page to landscape
-#set page(
-  flipped: true,
-)
+#set page(flipped: true)
 
 ${0}
 
 //set page back to portrait
-#set page(
-  flipped: false,
-)
+#set page(flipped: false)
 ]]></content>
   <tabTrigger>lscape</tabTrigger>
   <scope>text.typst</scope>

@@ -1,6 +1,6 @@
 <snippet>
   <content><![CDATA[
-#bibliography(title: "References", "${1:filename_incl_path}.bib")
+#bibliography("${1:filename_incl_path}.yml", title: "References")
 ]]></content>
   <tabTrigger>ref</tabTrigger>
   <scope>text.typst</scope>

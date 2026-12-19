@@ -2,53 +2,58 @@
 
 Typesetting documents, letters, reports, or even books in [Typst] is not as verbose as LaTeX, but certainly error-prone, given the need for strict syntax. A handful of [Sublime Text][st] snippets provided in this repository try to reduce this tedium to as low as practicable.
 
+Here's how to use snippets (i.e. tab triggers) like, e.g., `apdx` + <kbd>tab</kbd> inserts an appendix block.
+
 This repository contains the following custom snippets:
 
-| Snippet                   | Inserts                 |
-| ------------------------- | ----------------------- |
-| `apdx` + <kbd>tab</kbd>   | appendix block          |
-| `bib` + <kbd>tab</kbd>    | BibTeX entry            |
-| `cod` + <kbd>tab</kbd>    | python code file        |
-| `ctb` + <kbd>tab</kbd>    | CSV table               |
-| `fig` + <kbd>tab</kbd>    | figure block            |
-| `fgg` + <kbd>tab</kbd>    | figures block in grid   |
-| `fgr` + <kbd>tab</kbd>    | figure (rotated) block  |
-| `file` + <kbd>tab</kbd>   | file                    |
-| `hd` + <kbd>tab</kbd>     | set heading no.s        |
-| `letter` + <kbd>tab</kbd> | letter block            |
-| `lnk` + <kbd>tab</kbd>    | url and link label      |
-| `ltmpl` + <kbd>tab</kbd>  | letter template         |
-| `lscape` + <kbd>tab</kbd> | set page to landscape   |
-| `note` + <kbd>tab</kbd>   | note block              |
-| `ntmpl` + <kbd>tab</kbd>  | note template           |
-| `pb` + <kbd>tab</kbd>     | page break              |
-| `ref` + <kbd>tab</kbd>    | reference block         |
-| `tbl` + <kbd>tab</kbd>    | table block             |
-| `toc` + <kbd>tab</kbd>    | TOC block               |
+| Snippet  | Inserts                 |
+| -------- | ----------------------- |
+| `apdx`   | appendix block          |
+| `bib`    | BibTeX entry            |
+| `cod`    | python code file        |
+| `ctb`    | CSV table               |
+| `fig`    | figure block            |
+| `fgg`    | figures block in grid   |
+| `fgr`    | figure (rotated) block  |
+| `file`   | file                    |
+| `hd`     | set heading no.s        |
+| `letter` | letter block            |
+| `lnk`    | url and link label      |
+| `ltmpl`  | letter template         |
+| `lscape` | set page to landscape   |
+| `note`   | note block              |
+| `ntmpl`  | note template           |
+| `pb`     | page break              |
+| `ref`    | reference block         |
+| `tbl`    | table block             |
+| `toc`    | TOC block               |
 
 Slide pack snippets (for [polylux]-based presentations):
 
-| Snippet                   | Inserts                 |
-| ------------------------- | ----------------------- |
-| `sp` + <kbd>tab</kbd>     | slide pack block        |
-| `sptmpl` + <kbd>tab</kbd> | slide pack template     |
-| `ts` + <kbd>tab</kbd>     | title slide             |
-| `tc` + <kbd>tab</kbd>     | TOC slide               |
-| `ss` + <kbd>tab</kbd>     | section title slide     |
-| `s1` + <kbd>tab</kbd>     | slide, single column    |
-| `s2` + <kbd>tab</kbd>     | slide, two columns      |
+| Snippet  | Inserts                 |
+| -------- | ----------------------- |
+| `sp`     | slide pack block        |
+| `sptmpl` | slide pack template     |
+| `ts`     | title slide             |
+| `tc`     | TOC slide               |
+| `ss`     | section title slide     |
+| `s1`     | slide, single column    |
+| `s2`     | slide, two columns      |
 
 Some custom snippets (scope specific):
 
-| Snippet                  | Inserts                    |
-| ------------------------ | -------------------------- |
-| `dwg` + <kbd>tab</kbd>   | Insert a PDF drawing       |
-| `loc` + <kbd>tab</kbd>   | Insert location figure     |
-| `mrk` + <kbd>tab</kbd>   | Insert markup dwg rotated  |
-| `p1` + <kbd>tab</kbd>    | Insert custom fig in grid  |
-| `pdfr` + <kbd>tab</kbd>  | PDF pages in a range       |
-| `strep` + <kbd>tab</kbd> | Insert fig cf repair(s)    |
-| `t1` + <kbd>tab</kbd>    | Insert fig in tiled layout |
+| Snippet | Inserts                    |
+| ------- | -------------------------- |
+| `dwg`   | Insert a PDF drawing       |
+| `knote` | Insert kent note block     |
+| `kcov`  | Insert kent note cover     |
+| `ktmpl` | Insert kent note template  |
+| `loc`   | Insert location figure     |
+| `mrk`   | Insert markup dwg rotated  |
+| `p1`    | Insert custom fig in grid  |
+| `pdfr`  | PDF pages in a range       |
+| `strep` | Insert fig cf repair(s)    |
+| `t1`    | Insert fig in tiled layout |
 
 These snippets work when the file under edit is set as a Typst file from the pull-up menu in the status bar. (Suggest installing [Typst package][tp].)
 
@@ -73,7 +78,7 @@ From _Tools > Command Palette..._ type _Upgrade Package_, and select one of the 
 
 A custom build file (e.g. like below: `Typst-Cyg.sublime-build`) can be added under _Settings > Browse packages > User_, with file path edited to suit:
 
-```
+```json
 {
     "shell_cmd" : "typst compile \"$file_name\"",
     "selector" : "source.typ",

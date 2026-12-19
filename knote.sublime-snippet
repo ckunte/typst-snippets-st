@@ -1,0 +1,44 @@
+<snippet>
+  <content><![CDATA[
+#import "kent-template.typ": *
+#import "kent-cover.typ": cover
+//
+#let meta = (
+  project: "${1:project_name}",
+  subject: "${1:project_name} Technical Note",
+  author: "Kent",
+  project-no: "${2:project_num}",
+  kent-no: "${3:kent_doc_num}",
+  client-no: "${4:kent_doc_num}",
+  client: "${client_co}",
+  distribution: ("<name1>", "<name2>"),
+  representing: ("<co1>", "<co2>"),
+  history: (
+    ("A", "Issued for review", "<originator>", "<checker>", "<reviewer>", "<approver>", "<date>"),
+  //("0", "Issued for use", "<originator>", "<checker>", "<reviewer>", "<approver>", "<date>"),
+  ),
+)
+//
+#show: kent.with(..meta)
+#cover(..meta)
+//
+#pagebreak(weak: true)
+= Summary
+
+tba
+
+// Contents of toc.typ
+#include "toc.typ"
+
+// begin numbering sections
+#set heading(numbering: "1.1")
+
+= Introduction
+
+tba
+
+]]></content>
+  <tabTrigger>knote</tabTrigger>
+  <scope>text.typst</scope>
+  <description>Insert kent note block</description>
+</snippet>

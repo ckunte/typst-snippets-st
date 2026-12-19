@@ -1,0 +1,56 @@
+<snippet>
+  <content><![CDATA[
+// Kent technical note: page, headings, tables and figures.
+#let navy = rgb("#241855")
+#let teal = rgb("#69c3c6")
+
+#let kent(kent-no: none, project: none, ref: auto, ..meta, body) = {
+  let ref = if ref == auto and kent-no != none { kent-no + " Technical Note - " + project } else if ref == auto { none } else { ref }
+  set document(title: ref)
+  set page(
+    paper: "a4",
+    margin: (top: 3.5cm),
+    header: align(right, image("kent-logo.svg", width: 3.5cm)),
+    footer: context {
+      set text(size: 8pt)
+      line(length: 100%, stroke: 0.5pt + teal)
+      text(teal)[Kent] + [ | #ref]
+      h(1fr)
+      [Page #counter(page).display() of #counter(page).final().first()]
+    },
+  )
+  //font and paragraphs
+  set text(font: "Tahoma", size: 10pt)
+  set par(justify: true)
+  // heading
+  show heading: set text(fill: navy, weight: "regular")
+  // tables and figures (as lib.typ)
+  set table(
+    stroke: none,
+    row-gutter: -0.5em,
+    inset: 8pt,
+    align: left,
+    /*
+    stroke: (x, y) => (
+      left: if x > 0 { 0.5pt + rgb("#69c3c6") },
+      top: if y > 0 { 0.5pt + rgb("#69c3c6") },
+    ),
+    */
+  )
+  show table.cell.where(y: 0): set text(style: "italic")
+  show figure.where(kind: table): set figure.caption(position: top)
+  show figure.caption: emph
+
+  // link properties
+  show cite: set text(fill: maroon) // set cite colour
+  show ref: set text(fill: rgb(0, 0, 128)) // set reference colour
+  show link: set text(fill: rgb(0, 0, 255)) // set link colour
+//show link: underline
+  //
+  body
+}
+]]></content>
+  <tabTrigger>ktmpl</tabTrigger>
+  <scope>text.typst</scope>
+  <description>Insert kent note template</description>
+</snippet>

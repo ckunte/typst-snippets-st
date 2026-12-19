@@ -1,0 +1,66 @@
+<snippet>
+  <content><![CDATA[
+// Kent cover page: self-contained, independent of kent-template.typ styling.
+#let cover(
+  title: "Technical Note",
+  project: none, subject: none, author: none,
+//date: datetime.today().display("[day]/[month]/[year]"),
+  project-no: none, kent-no: none, client-no: none,
+  distribution: none, representing: none,
+  client: none,
+  history: (), // each: (rev, purpose, originated, checked, reviewed, authorised, date)
+  ..ignored,
+) = {
+  let navy = rgb("#241855")
+  let teal = rgb("#69c3c6")
+  let rule = 0.5pt + teal
+  let lines(x) = if type(x) == array { x.join(linebreak()) } else { x }
+  let b = text.with(weight: "bold") // label style
+  let ruled = (x, y) => (bottom: rule, top: if y == 0 { rule }, right: if x == 0 or x == 2 or (x == 1 and y >= 3) { rule })
+
+  show table.cell: set text(style: "normal") // ignore italic headers from kent.typ
+  set table(stroke: ruled, inset: (x: 6pt, y: 7pt), align: left)
+  set par(justify: false)
+
+  text(20pt, navy)[#title]
+  v(1em)
+  table(
+    columns: (3.4cm, 1fr, 3.4cm, 1fr), row-gutter: 0pt,
+    [Project], table.cell(colspan: 3)[#project],
+    [Subject], table.cell(colspan: 3)[#subject],
+    [Project No.], table.cell(colspan: 3)[#project-no],
+    [Kent No.], kent-no, [Client No.], client-no,
+    [Distribution], lines(distribution), [Representing], lines(representing),
+  )
+
+  v(1.5em)
+  text(12pt, navy)[Document History]
+  v(0.3em)
+  let blank = ("",) * 7
+  let rows = history + (blank,) * calc.max(0, 3 - history.len())
+  table(
+    columns: (auto, 2fr, 1fr, 1fr, 1fr, 1fr, auto), row-gutter: 0pt, align: (center, left, center, center, center, center, left),
+    stroke: (_, y) => (bottom: rule, top: if y == 0 { rule }),
+    inset: (x: 4pt, y: 7pt),
+    [Rev.], [Purpose description], [Originated], [Checked], [Reviewed], [Authorised], [Date],
+    ..rows.flatten().map(c => [#c #box(height: 1em)]),
+  )
+
+  v(1.5em)
+  text(12pt, navy)[Client Sign-off]
+  v(0.3em)
+  table(
+    columns: (4.5cm, 1fr), rows: (auto, auto, auto, 2cm), row-gutter: 0pt,
+    stroke: (x, y) => (bottom: rule, top: if y == 0 { rule }, right: if x == 0 { rule }),
+    [Client], client,
+    [Project], project,
+    [Project No.], project-no,
+    [Client signature / date], [],
+  )
+  pagebreak()
+}
+]]></content>
+  <tabTrigger>kcov</tabTrigger>
+  <scope>text.typst</scope>
+  <description>Insert kent cover</description>
+</snippet>
